@@ -124,12 +124,12 @@ button {
 }
 
 .section {
-  padding: clamp(4.25rem, 7.5vw, 6.75rem) 0;
+  padding: clamp(2.5rem, 4vw, 3.5rem) 0;
 }
 
 .section-header {
   max-width: 720px;
-  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  margin-bottom: clamp(1.75rem, 3vw, 2.25rem);
 }
 
 .section-header.centered {
@@ -438,10 +438,10 @@ button {
 /* ---------- Hero ---------- */
 
 .hero {
-  min-height: min(670px, 82vh);
+  min-height: min(560px, 70vh);
   display: flex;
   align-items: center;
-  padding: clamp(4.25rem, 7.5vw, 6.25rem) 0 clamp(3.25rem, 5.5vw, 4.75rem);
+  padding: clamp(3.25rem, 5.5vw, 4.75rem) 0 clamp(2rem, 3.5vw, 2.75rem);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -786,7 +786,7 @@ button {
 /* ---------- Accolades & Stats Strip ---------- */
 
 .accolades {
-  padding: 2rem 0 clamp(3rem, 5vw, 4.5rem);
+  padding: 0.75rem 0 clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .accolades-bar {
@@ -1061,7 +1061,7 @@ a.accolade-item:hover {
 
 /* Press Logos Grid */
 .press-grid-wrapper {
-  margin-top: 3rem;
+  margin-top: 2.25rem;
 }
 
 .press-grid-label {
@@ -1126,7 +1126,7 @@ a.accolade-item:hover {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.75rem;
 }
 
 .carousel-head .section-header {
@@ -1578,7 +1578,7 @@ a.accolade-item:hover {
 }
 
 .marquee-wrapper {
-  margin-top: 3rem;
+  margin-top: 2.25rem;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -1749,6 +1749,11 @@ a.accolade-item:hover {
 
 /* ---------- Bottom CTA & Footer ---------- */
 
+.cta-section {
+  padding-top: 1rem;
+  padding-bottom: 2.5rem;
+}
+
 .cta-banner {
   position: relative;
   text-align: center;
@@ -1788,9 +1793,9 @@ a.accolade-item:hover {
 }
 
 .site-footer {
-  padding: 3rem 0 3.5rem;
+  padding: 2.5rem 0 3rem;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  margin-top: 4rem;
+  margin-top: 1rem;
 }
 
 .footer-inner {
