@@ -247,6 +247,75 @@
       </div>
     </section>
 
+    <!-- Feature Carousel -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="carousel-head reveal">
+          <div class="section-header">
+            <h2 class="section-title">Werde zum besseren Leser mit ReadHero.</h2>
+            <p class="section-subtitle">
+              Alles, was du für eine ruhige, nachhaltige Lesegewohnheit brauchst – ohne Ballast, sozialen Druck oder Werbung.
+            </p>
+          </div>
+
+          <div class="carousel-controls" aria-label="Karussell-Navigation">
+            <button type="button" class="circle-btn" id="carouselPrev" aria-label="Vorherige Funktion">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <button type="button" class="circle-btn" id="carouselNext" aria-label="Nächste Funktion">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-track reveal" id="featureCarousel">
+          <article class="feature-card">
+            <div class="feature-card-media">
+              <img src="{{ '/assets/appstore/readhero-3d-bookshelf-ios.webp' | relative_url }}" alt="Interaktives 3D-Bücherregal in der ReadHero Buch-Tracker-App für iOS" width="800" height="1739" loading="lazy" decoding="async">
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-card-title">Interaktives 3D-Bücherregal</h3>
+              <p class="feature-card-desc">Sortiere deine Bibliothek nach Cover oder Buchrücken, stapele Favoriten und dekoriere dein Regal mit Pflanzen, Kerzen &amp; Lampen.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-media">
+              <img src="{{ '/assets/appstore/readhero-visual-book-calendar.webp' | relative_url }}" alt="Visueller Buch-Kalender und Lesetagebuch in ReadHero" width="800" height="1739" loading="lazy" decoding="async">
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-card-title">Visueller Buch-Kalender</h3>
+              <p class="feature-card-desc">Mach jeden Lesetag zu einem visuellen Lesetagebuch mit teilbarem Monats-Cover-Kalender und Jahresrückblick.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-media">
+              <img src="{{ '/assets/appstore/readhero-daily-reading-streak.webp' | relative_url }}" alt="Tägliche Lesestreaks und Leseziele in ReadHero" width="800" height="1739" loading="lazy" decoding="async">
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-card-title">Tägliche Streaks &amp; Ziele</h3>
+              <p class="feature-card-desc">Bleib dran mit sanften Erinnerungen, Wochenzielen und Streak-Tracking – motivierend statt stressig.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-media">
+              <img src="{{ '/assets/appstore/readhero-ios-home-lock-screen-widgets.webp' | relative_url }}" alt="iOS Home- und Sperrbildschirm-Widgets für Bücher in ReadHero" width="800" height="1739" loading="lazy" decoding="async">
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-card-title">Home- &amp; Lock-Screen-Widgets</h3>
+              <p class="feature-card-desc">Dein aktuelles Buch, Wochenstatistik und Lesestreak direkt auf deinem iPhone Home- und Sperrbildschirm.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Press & ISBNdb -->
     <section class="section" id="press">
       <div class="container">
@@ -322,75 +391,6 @@
               <img src="{{ '/assets/internet_presence/berlinBlog.png' | relative_url }}" alt="anb030.de" loading="lazy" decoding="async">
             </a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feature Carousel -->
-    <section class="section" id="features">
-      <div class="container">
-        <div class="carousel-head reveal">
-          <div class="section-header">
-            <h2 class="section-title">Werde zum besseren Leser mit ReadHero.</h2>
-            <p class="section-subtitle">
-              Alles, was du für eine ruhige, nachhaltige Lesegewohnheit brauchst – ohne Ballast, sozialen Druck oder Werbung.
-            </p>
-          </div>
-
-          <div class="carousel-controls" aria-label="Karussell-Navigation">
-            <button type="button" class="circle-btn" id="carouselPrev" aria-label="Vorherige Funktion">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6"/>
-              </svg>
-            </button>
-            <button type="button" class="circle-btn" id="carouselNext" aria-label="Nächste Funktion">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 18l6-6-6-6"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="carousel-track reveal" id="featureCarousel">
-          <article class="feature-card">
-            <div class="feature-card-media">
-              <img src="{{ '/assets/appstore/readhero-3d-bookshelf-ios.webp' | relative_url }}" alt="Interaktives 3D-Bücherregal in der ReadHero Buch-Tracker-App für iOS" width="800" height="1739" loading="lazy" decoding="async">
-            </div>
-            <div class="feature-card-body">
-              <h3 class="feature-card-title">Interaktives 3D-Bücherregal</h3>
-              <p class="feature-card-desc">Sortiere deine Bibliothek nach Cover oder Buchrücken, stapele Favoriten und dekoriere dein Regal mit Pflanzen, Kerzen &amp; Lampen.</p>
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-card-media">
-              <img src="{{ '/assets/appstore/readhero-visual-book-calendar.webp' | relative_url }}" alt="Visueller Buch-Kalender und Lesetagebuch in ReadHero" width="800" height="1739" loading="lazy" decoding="async">
-            </div>
-            <div class="feature-card-body">
-              <h3 class="feature-card-title">Visueller Buch-Kalender</h3>
-              <p class="feature-card-desc">Mach jeden Lesetag zu einem visuellen Lesetagebuch mit teilbarem Monats-Cover-Kalender und Jahresrückblick.</p>
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-card-media">
-              <img src="{{ '/assets/appstore/readhero-daily-reading-streak.webp' | relative_url }}" alt="Tägliche Lesestreaks und Leseziele in ReadHero" width="800" height="1739" loading="lazy" decoding="async">
-            </div>
-            <div class="feature-card-body">
-              <h3 class="feature-card-title">Tägliche Streaks &amp; Ziele</h3>
-              <p class="feature-card-desc">Bleib dran mit sanften Erinnerungen, Wochenzielen und Streak-Tracking – motivierend statt stressig.</p>
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-card-media">
-              <img src="{{ '/assets/appstore/readhero-ios-home-lock-screen-widgets.webp' | relative_url }}" alt="iOS Home- und Sperrbildschirm-Widgets für Bücher in ReadHero" width="800" height="1739" loading="lazy" decoding="async">
-            </div>
-            <div class="feature-card-body">
-              <h3 class="feature-card-title">Home- &amp; Lock-Screen-Widgets</h3>
-              <p class="feature-card-desc">Dein aktuelles Buch, Wochenstatistik und Lesestreak direkt auf deinem iPhone Home- und Sperrbildschirm.</p>
-            </div>
-          </article>
         </div>
       </div>
     </section>
