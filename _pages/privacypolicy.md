@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Privacy Policy
-description: Privacy Policy and Legal Notice (Impressum) for ReadHero — GDPR-compliant, privacy-first book tracker app for iOS.
+description: Privacy Policy and Legal Notice (Impressum) for ReadHero - GDPR-compliant, privacy-first book tracker app for iOS.
 include_in_header: false
 ---
 

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: About Us
-description: The story behind ReadHero — an independent, privacy-first iOS book tracker built natively in Swift by Dennis Sima with hand-drawn illustrations by his brother.
+description: The story behind ReadHero - an independent, privacy-first iOS book tracker built natively in Swift by Dennis Sima with hand-drawn illustrations by his brother.
 include_in_header: true
 ---
 

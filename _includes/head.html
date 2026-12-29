@@ -1,6 +1,6 @@
 {% assign meta_title = page.seo_title | default: site.page_title %}
 {% if page.title and page.seo_title == nil %}
-  {% assign meta_title = page.title | append: " — " | append: site.app_name %}
+  {% assign meta_title = page.title | append: " - " | append: site.app_name %}
 {% endif %}
 {% assign meta_desc = page.description | default: site.app_description %}
 {% assign canonical_url = site.url | append: page.url | replace: "index.html", "" %}

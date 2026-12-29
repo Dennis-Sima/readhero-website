@@ -1,5 +1,5 @@
 # Page metadata
-page_title: "ReadHero — Book Tracker App, 3D Bookshelf & Reading Notes (iOS)"
+page_title: "ReadHero - Book Tracker App, 3D Bookshelf & Reading Notes (iOS)"
 url: "https://www.readhero.de"
 
 # App Info
@@ -15,7 +15,7 @@ app_icon: "assets/appstore/app-icon.jpg"
 app_name: "ReadHero"
 app_subtitle: "Book Tracker & TBR"
 app_price: "Remember books by taking notes"
-app_description: "Track your books on an interactive 3D bookshelf, log every reading day on your visual book calendar, and actually remember what you read — private, native iOS book tracker app trusted by 30,000+ readers."
+app_description: "Track your books on an interactive 3D bookshelf, log every reading day on your visual book calendar, and actually remember what you read - private, native iOS book tracker app trusted by 30,000+ readers."
 
 enable_smart_app_banner: true
 
