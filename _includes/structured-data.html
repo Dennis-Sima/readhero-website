@@ -1,0 +1,255 @@
+{% assign is_de = false %}
+{% if page.lang == "de" %}
+  {% assign is_de = true %}
+{% endif %}
+{% assign canonical_url = site.url | append: page.url | replace: "index.html", "" %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["SoftwareApplication", "MobileApplication"],
+      "@id": "{{ site.url }}/#app",
+      "name": {% if is_de %}"ReadHero: Buch Tracker & TBR"{% else %}"ReadHero: Book Tracker & TBR"{% endif %},
+      "alternateName": "ReadHero",
+      "applicationCategory": "LifestyleApplication",
+      "applicationSubCategory": {% if is_de %}"Buch-Tracker & Lesetagebuch"{% else %}"Book Tracker & Reading Journal"{% endif %},
+      "operatingSystem": "iOS",
+      "softwareVersion": "2.7.13",
+      "inLanguage": {% if is_de %}"de"{% else %}"en"{% endif %},
+      "url": "{{ canonical_url }}",
+      "downloadUrl": {% if is_de %}"{{ site.appstore_link_de }}"{% else %}"{{ site.appstore_link }}"{% endif %},
+      "installUrl": {% if is_de %}"{{ site.appstore_link_de }}"{% else %}"{{ site.appstore_link }}"{% endif %},
+      "description": {{ page.description | default: site.app_description | jsonify }},
+      "image": "{{ site.url }}/assets/appstore/app-icon.jpg",
+      "screenshot": [
+        "{{ site.url }}/assets/appstore/readhero-3d-bookshelf-ios.webp",
+        "{{ site.url }}/assets/appstore/readhero-visual-book-calendar.webp",
+        "{{ site.url }}/assets/appstore/readhero-daily-reading-streak.webp",
+        "{{ site.url }}/assets/appstore/readhero-ios-home-lock-screen-widgets.webp",
+        "{{ site.url }}/assets/appstore/readhero-tbr-book-collections.webp",
+        "{{ site.url }}/assets/appstore/readhero-one-tap-page-logging-notes.webp",
+        "{{ site.url }}/assets/appstore/readhero-reading-statistics.webp",
+        "{{ site.url }}/assets/appstore/readhero-discover-bestsellers.webp",
+        "{{ site.url }}/assets/creatives/bento-overview.jpg",
+        "{{ site.url }}/assets/creatives/hero-showcase.jpg"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": {% if is_de %}"EUR"{% else %}"USD"{% endif %},
+        "availability": "https://schema.org/InStock",
+        "url": {% if is_de %}"{{ site.appstore_link_de }}"{% else %}"{{ site.appstore_link }}"{% endif %}
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "600",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "featureList": {% if is_de %}[
+        "Interaktives 3D-Bücherregal mit Deko",
+        "Visueller Buch-Kalender & Lesetagebuch",
+        "SuB-Listen (TBR) & eigene Buchgruppen",
+        "ISBN-Barcode-Scanner & 1 Mio.+ Bücher-Datenbank",
+        "Notizen, Zitate & OCR-Texterkennung",
+        "Goodreads- & StoryGraph-CSV-Import",
+        "Tägliche Lesestreaks & detaillierte Statistiken",
+        "iOS Home- & Sperrbildschirm-Widgets",
+        "Datenschutzfreundlich, ohne Account, werbefrei & iCloud-Sync"
+      ]{% else %}[
+        "Interactive 3D bookshelf with cozy decor",
+        "Visual monthly book calendar and reading diary",
+        "TBR lists and custom book collections",
+        "Fast ISBN barcode scanner and 1M+ book database",
+        "Notes, quotes, and OCR text recognition",
+        "One-tap Goodreads and StoryGraph CSV import",
+        "Daily reading streaks and detailed reading statistics",
+        "Native iOS Home and Lock Screen widgets",
+        "Privacy-first, no account required, ad-free with iCloud sync"
+      ]{% endif %},
+      "author": {
+        "@type": "Person",
+        "name": "{{ site.your_name }}",
+        "url": "{{ site.your_link }}"
+      },
+      "publisher": {
+        "@id": "{{ site.url }}/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "name": "ReadHero",
+      "url": "{{ site.url }}/",
+      "inLanguage": ["en", "de"],
+      "publisher": {
+        "@id": "{{ site.url }}/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{ site.url }}/#organization",
+      "name": "ReadHero",
+      "url": "{{ site.url }}/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ site.url }}/assets/appstore/app-icon.jpg",
+        "width": 512,
+        "height": 512
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "{{ site.your_name }}",
+        "url": "{{ site.your_link }}"
+      },
+      "sameAs": [
+        "{{ site.appstore_link }}",
+        "{{ site.appstore_link_de }}",
+        "https://www.instagram.com/{{ site.instagram_username }}",
+        "https://x.com/{{ site.twitter_username }}",
+        "{{ site.your_link }}",
+        "https://www.producthunt.com/products/readhero",
+        "{{ site.isbndb_link }}"
+      ]
+    }{% if page.url == "/" or page.url == "/de/" %},
+    {
+      "@type": "FAQPage",
+      "@id": "{{ canonical_url }}#faq",
+      "mainEntity": {% if is_de %}[
+        {
+          "@type": "Question",
+          "name": "Was genau ist ReadHero?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ReadHero ist dein persönlicher Lesebegleiter für iOS. Mit der App organisierst du deine Bücherbibliothek, trackst deinen Lesefortschritt, speicherst wertvolle Notizen und Zitate und visualisierst deine Lesegewohnheiten in einem interaktiven 3D-Bücherregal, einem visuellen Buch-Kalender und detaillierten Statistiken."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wer steckt hinter der App?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ich, Dennis! Ich bin Indie-Entwickler aus Österreich und lebe und arbeite in Deutschland. ReadHero ist kein Produkt eines großen Konzerns, sondern ein Herzensprojekt mit handgezeichneten Illustrationen meines Bruders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kommt auch eine Android-Version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Da ich Solo-Entwickler bin, konzentriere ich mich aktuell voll darauf, die iOS-Version so gut wie möglich zu machen. Eine Android-Version ist für die Zukunft geplant, wird aber noch etwas Zeit brauchen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Brauche ich ein Benutzerkonto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein, du brauchst keinen Account. Du kannst ReadHero direkt nach dem Download ohne Registrierung nutzen – deine Daten bleiben privat auf deinem Gerät und in deiner iCloud."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich meine Bücher von Goodreads oder StoryGraph importieren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Exportiere deine Bibliothek einfach als CSV-Datei von Goodreads, StoryGraph oder anderen Plattformen und importiere sie in den Einstellungen von ReadHero mit einem Tipp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum gibt es keine Werbung in ReadHero?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weil dein Leseerlebnis ruhig und fokussiert bleiben soll. ReadHero ist dauerhaft werbefrei und wird fair über freiwillige Pro-Abos finanziert."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gibt es eine kostenlose Testphase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, du bekommst standardmäßig eine 3-tägige kostenlose Testphase. Über das exklusive Website-Angebot kannst du sogar 3 Monate ReadHero Pro kostenlos testen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie kann ich deine Arbeit unterstützen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Neben einem Pro-Abo hilft am meisten Weiterempfehlen an Freunde oder eine nette Bewertung im App Store. Ich freue mich außerdem immer über direktes Feedback."
+          }
+        }
+      ]{% else %}[
+        {
+          "@type": "Question",
+          "name": "What exactly is ReadHero?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ReadHero is your personal reading companion. It helps you organize your library, track your progress, save meaningful notes, and visualize your reading habits through statistics, an interactive 3D bookshelf, a visual calendar, and reading challenges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is behind this app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dennis, an indie developer originally from Austria living and working in Germany. ReadHero is an independent passion project with hand-drawn illustrations by his brother."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an Android version coming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An Android version is in the plans for the future, but as a solo developer the current focus is making the iOS version the best it can be."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, you do not need an account. You can start using ReadHero right away without signing up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I move my books from Goodreads or StoryGraph?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Export your library as a CSV file from Goodreads, StoryGraph, or several other platforms and import everything into ReadHero under Settings with a single tap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are there no ads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ReadHero is committed to staying ad-free so your reading experience remains peaceful and focused, supported by optional Premium subscriptions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a free trial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, you get a 3-day free trial with no charge, and website visitors can redeem an extended 3-month free trial offer on the App Store."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I support your work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beyond the Premium subscription, word of mouth, sharing ReadHero with friends, or leaving a review on the App Store makes a huge difference for an indie developer."
+          }
+        }
+      ]{% endif %}
+    }{% endif %}
+  ]
+}
+</script>

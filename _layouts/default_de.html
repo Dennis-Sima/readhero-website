@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="de">
+
+{% include head.html %}
+
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="{{ '/de/' | relative_url }}" class="nav-brand" aria-label="ReadHero Startseite">
+        <img src="{{ site.app_icon | relative_url }}" alt="ReadHero App Icon" class="nav-icon" width="36" height="36">
+        <span>{{ site.app_name }}</span>
+      </a>
+
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-links">
+          <li><a href="#features">Funktionen</a></li>
+          <li><a href="#press">Presse</a></li>
+          <li><a href="#reviews">Bewertungen</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="{{ '/about/' | relative_url }}">Über uns</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="navigation" aria-label="Sprachauswahl">
+          <a href="{{ '/' | relative_url }}">EN</a>
+          <a href="{{ '/de/' | relative_url }}" class="is-active" aria-current="page">DE</a>
+        </div>
+        <a href="{{ site.appstore_link_de }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.16.65-2.86 1.48-.63.73-1.18 1.92-1.03 3.05 1.09.08 2.2-.55 2.88-1.38Z"/>
+          </svg>
+          <span><span class="cta-label-full">iOS App laden</span><span class="cta-label-short">App laden</span></span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menü öffnen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul>
+      <li><a href="#features">Funktionen</a></li>
+      <li><a href="#press">Presse &amp; ISBNdb</a></li>
+      <li><a href="#reviews">Bewertungen</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="{{ '/about/' | relative_url }}">Über uns</a></li>
+      <li><a href="{{ '/' | relative_url }}">English (EN)</a></li>
+    </ul>
+    <a href="{{ site.appstore_link_de }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary drawer-cta">
+      Im App Store laden
+    </a>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg-showcase" aria-hidden="true">
+        <img src="{{ '/assets/creatives/hero-showcase.jpg' | relative_url }}" alt="" width="1600" height="900" loading="eager" decoding="async">
+      </div>
+      <div class="hero-bg-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <a href="#isbndb-feature" class="hero-award-banner">
+              <svg class="hero-award-laurel" viewBox="0 0 40 72" fill="none" aria-hidden="true">
+                <path d="M31 66 C14 54, 11 26, 26 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+                <ellipse cx="27.5" cy="5.5" rx="2.4" ry="5" transform="rotate(28 27.5 5.5)" fill="currentColor"/>
+                <ellipse cx="19.5" cy="11.5" rx="2.4" ry="5.4" transform="rotate(-14 19.5 11.5)" fill="currentColor"/>
+                <ellipse cx="24.5" cy="16.5" rx="2.3" ry="5.0" transform="rotate(42 24.5 16.5)" fill="currentColor"/>
+                <ellipse cx="14.2" cy="20.5" rx="2.7" ry="6.0" transform="rotate(-26 14.2 20.5)" fill="currentColor"/>
+                <ellipse cx="21.0" cy="25.5" rx="2.6" ry="5.6" transform="rotate(26 21.0 25.5)" fill="currentColor"/>
+                <ellipse cx="11.2" cy="31.0" rx="2.9" ry="6.4" transform="rotate(-34 11.2 31.0)" fill="currentColor"/>
+                <ellipse cx="19.2" cy="35.5" rx="2.7" ry="5.8" transform="rotate(14 19.2 35.5)" fill="currentColor"/>
+                <ellipse cx="11.6" cy="42.2" rx="2.9" ry="6.4" transform="rotate(-44 11.6 42.2)" fill="currentColor"/>
+                <ellipse cx="20.2" cy="45.8" rx="2.7" ry="5.8" transform="rotate(2 20.2 45.8)" fill="currentColor"/>
+                <ellipse cx="15.8" cy="53.0" rx="2.8" ry="6.2" transform="rotate(-56 15.8 53.0)" fill="currentColor"/>
+                <ellipse cx="24.5" cy="55.2" rx="2.6" ry="5.5" transform="rotate(-12 24.5 55.2)" fill="currentColor"/>
+              </svg>
+              <span class="hero-award-copy">
+                <span class="hero-award-kicker">Featured in ISBNdb</span>
+                <span class="hero-award-title">
+                  <span>24 Beste Buch-Tracker Apps</span>
+                  <svg class="hero-award-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                  </svg>
+                </span>
+              </span>
+              <svg class="hero-award-laurel flip" viewBox="0 0 40 72" fill="none" aria-hidden="true">
+                <path d="M31 66 C14 54, 11 26, 26 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+                <ellipse cx="27.5" cy="5.5" rx="2.4" ry="5" transform="rotate(28 27.5 5.5)" fill="currentColor"/>
+                <ellipse cx="19.5" cy="11.5" rx="2.4" ry="5.4" transform="rotate(-14 19.5 11.5)" fill="currentColor"/>
+                <ellipse cx="24.5" cy="16.5" rx="2.3" ry="5.0" transform="rotate(42 24.5 16.5)" fill="currentColor"/>
+                <ellipse cx="14.2" cy="20.5" rx="2.7" ry="6.0" transform="rotate(-26 14.2 20.5)" fill="currentColor"/>
+                <ellipse cx="21.0" cy="25.5" rx="2.6" ry="5.6" transform="rotate(26 21.0 25.5)" fill="currentColor"/>
+                <ellipse cx="11.2" cy="31.0" rx="2.9" ry="6.4" transform="rotate(-34 11.2 31.0)" fill="currentColor"/>
+                <ellipse cx="19.2" cy="35.5" rx="2.7" ry="5.8" transform="rotate(14 19.2 35.5)" fill="currentColor"/>
+                <ellipse cx="11.6" cy="42.2" rx="2.9" ry="6.4" transform="rotate(-44 11.6 42.2)" fill="currentColor"/>
+                <ellipse cx="20.2" cy="45.8" rx="2.7" ry="5.8" transform="rotate(2 20.2 45.8)" fill="currentColor"/>
+                <ellipse cx="15.8" cy="53.0" rx="2.8" ry="6.2" transform="rotate(-56 15.8 53.0)" fill="currentColor"/>
+                <ellipse cx="24.5" cy="55.2" rx="2.6" ry="5.5" transform="rotate(-12 24.5 55.2)" fill="currentColor"/>
+              </svg>
+            </a>
+          </div>
+
+          <h1 class="hero-title">
+            Mehr lesen.<br>
+            <span class="text-gradient">Wirklich behalten.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Verwalte deine Bücher im interaktiven 3D-Bücherregal, halte jeden Lesetag im visuellen Buch-Kalender fest und speichere Notizen &amp; Zitate — in einer privaten, nativen iOS Buch-Tracker-App.
+          </p>
+
+          <div class="hero-actions">
+            <a href="{{ site.appstore_link_de }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.16.65-2.86 1.48-.63.73-1.18 1.92-1.03 3.05 1.09.08 2.2-.55 2.88-1.38Z"/>
+              </svg>
+              <span>Für iOS laden</span>
+            </a>
+            <a href="#features" class="btn btn-secondary">
+              <span>Funktionen entdecken</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6"/>
+              </svg>
+            </a>
+          </div>
+
+          <p class="hero-meta">
+            <span>Kein Account nötig</span>
+            <span class="hero-meta-dot" aria-hidden="true">·</span>
+            <span>Kostenlos starten</span>
+            <span class="hero-meta-dot" aria-hidden="true">·</span>
+            <span>100&nbsp;% werbefrei</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accolades -->
+    <section class="accolades" aria-label="Auszeichnungen und App-Store-Kennzahlen">
+      <div class="container">
+        <div class="accolades-bar reveal">
+          <a href="#isbndb-feature" class="accolade-item">
+            <svg class="accolade-laurel is-gold" viewBox="0 0 40 72" fill="none" aria-hidden="true">
+              <path d="M31 66 C14 54, 11 26, 26 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+              <ellipse cx="27.5" cy="5.5" rx="2.4" ry="5" transform="rotate(28 27.5 5.5)" fill="currentColor"/>
+              <ellipse cx="19.5" cy="11.5" rx="2.4" ry="5.4" transform="rotate(-14 19.5 11.5)" fill="currentColor"/>
+              <ellipse cx="24.5" cy="16.5" rx="2.3" ry="5.0" transform="rotate(42 24.5 16.5)" fill="currentColor"/>
+              <ellipse cx="14.2" cy="20.5" rx="2.7" ry="6.0" transform="rotate(-26 14.2 20.5)" fill="currentColor"/>
+              <ellipse cx="21.0" cy="25.5" rx="2.6" ry="5.6" transform="rotate(26 21.0 25.5)" fill="currentColor"/>
+              <ellipse cx="11.2" cy="31.0" rx="2.9" ry="6.4" transform="rotate(-34 11.2 31.0)" fill="currentColor"/>
+              <ellipse cx="19.2" cy="35.5" rx="2.7" ry="5.8" transform="rotate(14 19.2 35.5)" fill="currentColor"/>
+              <ellipse cx="11.6" cy="42.2" rx="2.9" ry="6.4" transform="rotate(-44 11.6 42.2)" fill="currentColor"/>
+              <ellipse cx="20.2" cy="45.8" rx="2.7" ry="5.8" transform="rotate(2 20.2 45.8)" fill="currentColor"/>
+              <ellipse cx="15.8" cy="53.0" rx="2.8" ry="6.2" transform="rotate(-56 15.8 53.0)" fill="currentColor"/>
+              <ellipse cx="24.5" cy="55.2" rx="2.6" ry="5.5" transform="rotate(-12 24.5 55.2)" fill="currentColor"/>
+            </svg>
+            <div class="accolade-content">
+              <span class="accolade-kicker">Featured in</span>
+              <span class="accolade-value">ISBNdb</span>
+              <span class="accolade-label">Top 24 Buch-Tracker</span>
+            </div>
+            <svg class="accolade-laurel is-gold flip" viewBox="0 0 40 72" fill="none" aria-hidden="true">
+              <path d="M31 66 C14 54, 11 26, 26 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+              <ellipse cx="27.5" cy="5.5" rx="2.4" ry="5" transform="rotate(28 27.5 5.5)" fill="currentColor"/>
+              <ellipse cx="19.5" cy="11.5" rx="2.4" ry="5.4" transform="rotate(-14 19.5 11.5)" fill="currentColor"/>
+              <ellipse cx="24.5" cy="16.5" rx="2.3" ry="5.0" transform="rotate(42 24.5 16.5)" fill="currentColor"/>
+              <ellipse cx="14.2" cy="20.5" rx="2.7" ry="6.0" transform="rotate(-26 14.2 20.5)" fill="currentColor"/>
+              <ellipse cx="21.0" cy="25.5" rx="2.6" ry="5.6" transform="rotate(26 21.0 25.5)" fill="currentColor"/>
+              <ellipse cx="11.2" cy="31.0" rx="2.9" ry="6.4" transform="rotate(-34 11.2 31.0)" fill="currentColor"/>
+              <ellipse cx="19.2" cy="35.5" rx="2.7" ry="5.8" transform="rotate(14 19.2 35.5)" fill="currentColor"/>
+              <ellipse cx="11.6" cy="42.2" rx="2.9" ry="6.4" transform="rotate(-44 11.6 42.2)" fill="currentColor"/>
+              <ellipse cx="20.2" cy="45.8" rx="2.7" ry="5.8" transform="rotate(2 20.2 45.8)" fill="currentColor"/>
+              <ellipse cx="15.8" cy="53.0" rx="2.8" ry="6.2" transform="rotate(-56 15.8 53.0)" fill="currentColor"/>
+              <ellipse cx="24.5" cy="55.2" rx="2.6" ry="5.5" transform="rotate(-12 24.5 55.2)" fill="currentColor"/>
+            </svg>
+          </a>
+
+          <div class="accolade-item">
+            <div class="accolade-content">
+              <span class="accolade-kicker">Community</span>
+              <span class="accolade-value">30.000+</span>
+              <span class="accolade-label">Aktive Leser</span>
+            </div>
+          </div>
+
+          <div class="accolade-item">
+            <div class="accolade-content">
+              <span class="accolade-kicker">App Store</span>
+              <span class="accolade-value">
+                {{ site.rating_avg }}
+                <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.5 14.9 8.6l6.7.9-4.9 4.7 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6-4.9-4.7 6.7-.9L12 2.5Z"/>
+                </svg>
+              </span>
+              <span class="accolade-label">{{ site.ratings }} Bewertungen weltweit</span>
+            </div>
+          </div>
+
+          <div class="accolade-item">
+            <svg class="accolade-laurel is-silver" viewBox="0 0 40 72" fill="none" aria-hidden="true">
+              <path d="M31 66 C14 54, 11 26, 26 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+              <ellipse cx="27.5" cy="5.5" rx="2.4" ry="5" transform="rotate(28 27.5 5.5)" fill="currentColor"/>
+              <ellipse cx="19.5" cy="11.5" rx="2.4" ry="5.4" transform="rotate(-14 19.5 11.5)" fill="currentColor"/>
+              <ellipse cx="24.5" cy="16.5" rx="2.3" ry="5.0" transform="rotate(42 24.5 16.5)" fill="currentColor"/>
+              <ellipse cx="14.2" cy="20.5" rx="2.7" ry="6.0" transform="rotate(-26 14.2 20.5)" fill="currentColor"/>
+              <ellipse cx="21.0" cy="25.5" rx="2.6" ry="5.6" transform="rotate(26 21.0 25.5)" fill="currentColor"/>
+              <ellipse cx="11.2" cy="31.0" rx="2.9" ry="6.4" transform="rotate(-34 11.2 31.0)" fill="currentColor"/>
+              <ellipse cx="19.2" cy="35.5" rx="2.7" ry="5.8" transform="rotate(14 19.2 35.5)" fill="currentColor"/>
+              <ellipse cx="11.6" cy="42.2" rx="2.9" ry="6.4" transform="rotate(-44 11.6 42.2)" fill="currentColor"/>
+              <ellipse cx="20.2" cy="45.8" rx="2.7" ry="5.8" transform="rotate(2 20.2 45.8)" fill="currentColor"/>
+              <ellipse cx="15.8" cy="53.0" rx="2.8" ry="6.2" transform="rotate(-56 15.8 53.0)" fill="currentColor"/>
+              <ellipse cx="24.5" cy="55.2" rx="2.6" ry="5.5" transform="rotate(-12 24.5 55.2)" fill="currentColor"/>
+            </svg>
+            <div class="accolade-content">
+              <span class="accolade-kicker">100 % Nativ</span>
+              <span class="accolade-value">Indie iOS</span>
+              <span class="accolade-label">Werbefrei · Kein Login</span>
+            </div>
+            <svg class="accolade-laurel is-silver flip" viewBox="0 0 40 72" fill="none" aria-hidden="true">
+              <path d="M31 66 C14 54, 11 26, 26 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+              <ellipse cx="27.5" cy="5.5" rx="2.4" ry="5" transform="rotate(28 27.5 5.5)" fill="currentColor"/>
+              <ellipse cx="19.5" cy="11.5" rx="2.4" ry="5.4" transform="rotate(-14 19.5 11.5)" fill="currentColor"/>
+              <ellipse cx="24.5" cy="16.5" rx="2.3" ry="5.0" transform="rotate(42 24.5 16.5)" fill="currentColor"/>
+              <ellipse cx="14.2" cy="20.5" rx="2.7" ry="6.0" transform="rotate(-26 14.2 20.5)" fill="currentColor"/>
+              <ellipse cx="21.0" cy="25.5" rx="2.6" ry="5.6" transform="rotate(26 21.0 25.5)" fill="currentColor"/>
+              <ellipse cx="11.2" cy="31.0" rx="2.9" ry="6.4" transform="rotate(-34 11.2 31.0)" fill="currentColor"/>
+              <ellipse cx="19.2" cy="35.5" rx="2.7" ry="5.8" transform="rotate(14 19.2 35.5)" fill="currentColor"/>
+              <ellipse cx="11.6" cy="42.2" rx="2.9" ry="6.4" transform="rotate(-44 11.6 42.2)" fill="currentColor"/>
+              <ellipse cx="20.2" cy="45.8" rx="2.7" ry="5.8" transform="rotate(2 20.2 45.8)" fill="currentColor"/>
+              <ellipse cx="15.8" cy="53.0" rx="2.8" ry="6.2" transform="rotate(-56 15.8 53.0)" fill="currentColor"/>
+              <ellipse cx="24.5" cy="55.2" rx="2.6" ry="5.5" transform="rotate(-12 24.5 55.2)" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Press & ISBNdb -->
+    <section class="section" id="press">
+      <div class="container">
+        <div class="isbndb-card reveal" id="isbndb-feature">
+          <div class="isbndb-top">
+            <div class="isbndb-source">
+              <span class="isbndb-mark">
+                <span class="isbndb-mark-dot" aria-hidden="true"></span>
+                ISBNdb
+              </span>
+              <span class="isbndb-meta">
+                <strong>Editorial Feature</strong> · 24 Beste Buch-Tracker Apps &amp; Websites (2026)
+              </span>
+            </div>
+            <a href="{{ site.isbndb_link }}" target="_blank" rel="noopener noreferrer" class="isbndb-link">
+              <span>Artikel lesen</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8"/>
+              </svg>
+            </a>
+          </div>
+
+          <blockquote class="isbndb-quote">
+            „Ideal für Studierende, Sachbuch-Leser und lebenslange Lerner: ReadHero schlägt die Brücke zwischen Buch-Tracker und Lernbegleiter – ein fokussiertes, ablenkungsfreies Tool für alle, die Tiefe und Erinnern schätzen.“
+          </blockquote>
+          <p class="isbndb-attribution">— ISBNdb-Fazit · Platz #18 von 24 in „The 24 Best Book Tracking Apps for Different Needs“ (übersetzt)</p>
+
+          <div class="isbndb-chips">
+            <span class="isbndb-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+              ISBN- &amp; Barcode-Scanner
+            </span>
+            <span class="isbndb-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+              1 Mio.+ Bücher-Datenbank
+            </span>
+            <span class="isbndb-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+              Persönliche Wissensbasis
+            </span>
+            <span class="isbndb-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+              Detaillierte Lesestatistiken
+            </span>
+          </div>
+        </div>
+
+        <div class="press-grid-wrapper reveal">
+          <p class="press-grid-label">Bekannt aus</p>
+          <div class="press-grid-centered">
+            <a href="https://www.appgefahren.de/readhero-indie-app-hilft-euch-eure-buecher-zu-verwalten-und-gelesenes-besser-zu-erinnern-374333.html" target="_blank" rel="noopener noreferrer" class="press-logo-card" aria-label="ReadHero Test bei appgefahren.de">
+              <img src="{{ '/assets/internet_presence/appgefahren.png' | relative_url }}" alt="appgefahren.de" loading="lazy">
+            </a>
+            <a href="https://www.iphone-blog.ch/2025/07/24/buecher-lesen-gedanken-festhalten-und-die-uebersicht-behalten-readhero-unterstuetzt-dabei/" target="_blank" rel="noopener noreferrer" class="press-logo-card" aria-label="ReadHero bei iPhone-Blog.ch">
+              <img src="{{ '/assets/internet_presence/iphoneBlogCH.png' | relative_url }}" alt="iPhone-Blog.ch" loading="lazy">
+            </a>
+            <a href="https://www.producthunt.com/products/readhero" target="_blank" rel="noopener noreferrer" class="press-logo-card" aria-label="ReadHero auf Product Hunt">
+              <img src="{{ '/assets/internet_presence/producthunt.png' | relative_url }}" alt="Product Hunt" loading="lazy">
+            </a>
+            <a href="https://www.sir-apfelot.de/readhero-iphone-app-fuer-lese-tracking-buch-bewertungen-notizen-und-mehr-66379/" target="_blank" rel="noopener noreferrer" class="press-logo-card" aria-label="ReadHero Test bei Sir Apfelot">
+              <img src="{{ '/assets/internet_presence/apfelot.png' | relative_url }}" alt="Sir Apfelot" loading="lazy">
+            </a>
+            <a href="https://iphone.apkpure.com/app/readhero-remember-books/at.dennis-sima.readhero" target="_blank" rel="noopener noreferrer" class="press-logo-card" aria-label="ReadHero bei APKPure iOS">
+              <img src="{{ '/assets/internet_presence/apppure.png' | relative_url }}" alt="APKPure" loading="lazy">
+            </a>
+            <a href="https://www.toptool.app/en/product/readhero" target="_blank" rel="noopener noreferrer" class="press-logo-card" aria-label="ReadHero auf TopTool">
+              <img src="{{ '/assets/internet_presence/toptool.png' | relative_url }}" alt="TopTool" loading="lazy">
+            </a>
+            <a href="https://macplanet.vn/readhero-cuoi-cung-cung-co-mot-ung-dung-theo-doi-sach-chuan-gu-danh-cho-ios" target="_blank" rel="noopener noreferrer" class="press-logo-card" aria-label="ReadHero bei MacPlanet">
+              <img src="{{ '/assets/internet_presence/macplanet.png' | relative_url }}" alt="MacPlanet" loading="lazy">
+            </a>
+            <a href="https://anb030.de/a/readhero" target="_blank" rel="noopener noreferrer" class="press-logo-card" aria-label="ReadHero bei anb030.de">
+              <img src="{{ '/assets/internet_presence/berlinBlog.png' | relative_url }}" alt="anb030.de" loading="lazy">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Carousel -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="carousel-head reveal">
+          <div class="section-header">
+            <h2 class="section-title">Werde zum besseren Leser mit ReadHero.</h2>
+            <p class="section-subtitle">
+              Alles, was du für eine ruhige, nachhaltige Lesegewohnheit brauchst – ohne Ballast, sozialen Druck oder Werbung.
+            </p>
+          </div>
+
+          <div class="carousel-controls" aria-label="Karussell-Navigation">
+            <button type="button" class="circle-btn" id="carouselPrev" aria-label="Vorherige Funktion">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <button type="button" class="circle-btn" id="carouselNext" aria-label="Nächste Funktion">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-track reveal" id="featureCarousel">
+          <article class="feature-card">
+            <div class="feature-card-media">
+              <img src="{{ '/assets/appstore/readhero-3d-bookshelf-ios.webp' | relative_url }}" alt="Interaktives 3D-Bücherregal in der ReadHero Buch-Tracker-App für iOS" width="800" height="1739" loading="lazy">
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-card-title">Interaktives 3D-Bücherregal</h3>
+              <p class="feature-card-desc">Sortiere deine Bibliothek nach Cover oder Buchrücken, stapele Favoriten und dekoriere dein Regal mit Pflanzen, Kerzen &amp; Lampen.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-media">
+              <img src="{{ '/assets/appstore/readhero-visual-book-calendar.webp' | relative_url }}" alt="Visueller Buch-Kalender und Lesetagebuch in ReadHero" width="800" height="1739" loading="lazy">
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-card-title">Visueller Buch-Kalender</h3>
+              <p class="feature-card-desc">Mach jeden Lesetag zu einem visuellen Lesetagebuch mit teilbarem Monats-Cover-Kalender und Jahresrückblick.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-media">
+              <img src="{{ '/assets/appstore/readhero-daily-reading-streak.webp' | relative_url }}" alt="Tägliche Lesestreaks und Leseziele in ReadHero" width="800" height="1739" loading="lazy">
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-card-title">Tägliche Streaks &amp; Ziele</h3>
+              <p class="feature-card-desc">Bleib dran mit sanften Erinnerungen, Wochenzielen und Streak-Tracking – motivierend statt stressig.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-media">
+              <img src="{{ '/assets/appstore/readhero-ios-home-lock-screen-widgets.webp' | relative_url }}" alt="iOS Home- und Sperrbildschirm-Widgets für Bücher in ReadHero" width="800" height="1739" loading="lazy">
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-card-title">Home- &amp; Lock-Screen-Widgets</h3>
+              <p class="feature-card-desc">Dein aktuelles Buch, Wochenstatistik und Lesestreak direkt auf deinem iPhone Home- und Sperrbildschirm.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single 4-Tab Interactive Showcase -->
+    <section class="section">
+      <div class="container">
+        <div class="showcase-card reveal" data-showcase="deep-dive">
+          <div class="showcase-visual" aria-live="polite">
+            <img src="{{ '/assets/appstore/readhero-tbr-book-collections.webp' | relative_url }}" alt="SuB-Listen (TBR) und eigene Buchgruppen in ReadHero" class="showcase-img is-active" data-panel="0" width="800" height="1739" loading="eager" decoding="async">
+            <img src="{{ '/assets/appstore/readhero-one-tap-page-logging-notes.webp' | relative_url }}" alt="Schnelles Seiten-Tracking und Lesenotizen in ReadHero" class="showcase-img" data-panel="1" width="800" height="1739" loading="eager" decoding="async">
+            <img src="{{ '/assets/appstore/readhero-reading-statistics.webp' | relative_url }}" alt="Detaillierte Lesestatistiken und Wochentags-Diagramm in ReadHero" class="showcase-img" data-panel="2" width="800" height="1739" loading="eager" decoding="async">
+            <img src="{{ '/assets/appstore/readhero-discover-bestsellers.webp' | relative_url }}" alt="Bestseller und Empfehlungen entdecken in ReadHero" class="showcase-img" data-panel="3" width="800" height="1739" loading="eager" decoding="async">
+          </div>
+
+          <div class="showcase-content">
+            <p class="showcase-eyebrow">Einblick in ReadHero</p>
+            <h2 class="showcase-heading">Alles, um tiefer zu lesen.</h2>
+
+            <div class="showcase-tabs" role="tablist" aria-label="ReadHero Funktionen">
+              <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true" data-target="0">
+                <span class="showcase-tab-title">Eigene Sammlungen &amp; SuB-Listen (TBR)</span>
+                <span class="showcase-tab-panel">
+                  <span>Organisiere Bücher wie Playlists nach Genre, Favoriten oder Stapel ungelesener Bücher – inkl. ISBN-Barcode-Scanner und Goodreads-/StoryGraph-CSV-Import.</span>
+                </span>
+              </button>
+
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="1">
+                <span class="showcase-tab-title">1-Tap-Tracking, Notizen &amp; OCR</span>
+                <span class="showcase-tab-panel">
+                  <span>Aktualisiere deine Seite in Sekunden, verknüpfe Notizen und Zitate direkt mit Seitenzahlen und scanne Textstellen per OCR-Texterkennung.</span>
+                </span>
+              </button>
+
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="2">
+                <span class="showcase-tab-title">Detaillierte Lesestatistiken</span>
+                <span class="showcase-tab-panel">
+                  <span>Sieh Seiten pro Tag, Lesetempo, beliebteste Lesetage, längste Streaks und deinen persönlichen Jahresrückblick auf einen Blick.</span>
+                </span>
+              </button>
+
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="3">
+                <span class="showcase-tab-title">Bestseller &amp; Empfehlungen entdecken</span>
+                <span class="showcase-tab-panel">
+                  <span>Entdecke Apple Books Editors’ Choice, Neuerscheinungen und die meistgelesenen Bücher direkt in der App.</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Indie Values -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <h2 class="section-title">Mit Liebe gebaut. Ohne Algorithmen.</h2>
+          <p class="section-subtitle">
+            Unabhängige Software von zwei Brüdern – für Menschen, die Bücher wirklich genießen und behalten wollen.
+          </p>
+        </div>
+
+        <div class="values-grid reveal">
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3Z"/>
+                <path d="m9.5 12 1.8 1.8 3.4-3.6"/>
+              </svg>
+            </div>
+            <h3>Datenschutz &amp; werbefrei</h3>
+            <p>Sofort starten ohne Account. Kein Tracking, keine Werbung, kein Datenverkauf – alles bleibt privat über deinen iCloud-Sync.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/>
+              </svg>
+            </div>
+            <h3>Von zwei Brüdern entwickelt</h3>
+            <p>Nativ in Swift programmiert von Dennis (Österreich &amp; Deutschland), mit handgezeichneten Illustrationen seines Bruders – ohne Stock-Art oder KI-Kunst.</p>
+            <a href="{{ '/about/' | relative_url }}" class="value-link">
+              Unsere Story lesen
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+              </svg>
+            </div>
+            <h3>Gemacht für tiefes Lesen</h3>
+            <p>Kein lauter Social-Feed. ReadHero hilft dir, langsamer zu lesen, wichtige Ideen festzuhalten und auch Jahre später darauf zurückzugreifen.</p>
+          </article>
+        </div>
+
+        <div class="wide-showcase reveal">
+          <img src="{{ '/assets/creatives/bento-overview.jpg' | relative_url }}" alt="ReadHero Übersicht mit 3D-Bücherregal, 30.000+ Downloads, Lesestreak, iOS Widgets und Buch-Kalender" width="1600" height="900" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <div class="pill" style="margin-bottom: 1.25rem;">
+            <span style="color: #f59e0b;" aria-hidden="true">★★★★★</span>
+            <span>{{ site.rating_avg }} Durchschnitt · {{ site.ratings }} App-Store-Bewertungen</span>
+          </div>
+          <h2 class="section-title">Von über 30.000 Lesern geliebt.</h2>
+          <div class="reviews-cta">
+            <a href="{{ site.appstore_link_de }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <span>Für iOS laden</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {% capture stars %}
+      <div class="review-stars" aria-label="5 von 5 Sternen">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.6l6.7.9-4.9 4.7 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6-4.9-4.7 6.7-.9L12 2.5Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.6l6.7.9-4.9 4.7 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6-4.9-4.7 6.7-.9L12 2.5Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.6l6.7.9-4.9 4.7 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6-4.9-4.7 6.7-.9L12 2.5Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.6l6.7.9-4.9 4.7 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6-4.9-4.7 6.7-.9L12 2.5Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.9 8.6l6.7.9-4.9 4.7 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6-4.9-4.7 6.7-.9L12 2.5Z"/></svg>
+      </div>
+      {% endcapture %}
+
+      {% capture row1 %}
+      <article class="review-card">
+        {{ stars }}
+        <h3 class="review-title">Einfach &amp; übersichtlich</h3>
+        <p class="review-body">„Suche schon länger eine Möglichkeit meine Bücher sinnvoll zu verwalten. Diese App ist einfach gehalten, genau nach meinem Geschmack.“</p>
+        <span class="review-author">— App Store Deutschland</span>
+      </article>
+      <article class="review-card">
+        {{ stars }}
+        <h3 class="review-title">Genau das, was ich gesucht habe</h3>
+        <p class="review-body">„ReadHero ist genau das, was ich gesucht habe. Ich behalte nun endlich den Überblick über meine aktuellen und bereits gelesenen Bücher.“</p>
+        <span class="review-author">— App Store Deutschland</span>
+      </article>
+      <article class="review-card">
+        {{ stars }}
+        <h3 class="review-title">Game-Changer for Book Lovers!</h3>
+        <p class="review-body">“ReadHero has completely transformed the way I engage with books! The ability to save and recall key insights makes it so much easier to retain important information.”</p>
+        <span class="review-author">— A_ward94 · App Store</span>
+      </article>
+      <article class="review-card">
+        {{ stars }}
+        <h3 class="review-title">Very useful</h3>
+        <p class="review-body">“One of those apps you didn’t realise you needed and now can’t imagine being without.”</p>
+        <span class="review-author">— Hereweareman · App Store</span>
+      </article>
+      <article class="review-card">
+        {{ stars }}
+        <h3 class="review-title">Easy to track my book readings</h3>
+        <p class="review-body">“This has made my book reading tracking so easy. Love the UI and it allows me to digitise my existing books and supports OCR as well.”</p>
+        <span class="review-author">— AussieAussieAussie333 · App Store</span>
+      </article>
+      {% endcapture %}
+
+      {% capture row2 %}
+      <article class="review-card">
+        {{ stars }}
+        <h3 class="review-title">One of my favourite apps</h3>
+        <p class="review-body">“Works like a charm. Has helped me tremendously in increasing my reading productivity. Kudos to the heroes at ReadHero!”</p>
+        <span class="review-author">— peibruce · App Store</span>
+      </article>
+      <article class="review-card">
+        {{ stars }}
+        <h3 class="review-title">Super helpful</h3>
+        <p class="review-body">“Super helpful in keeping my reading organized. I love the reminders to finish books I started—it’s a nice nudge without being annoying.”</p>
+        <span class="review-author">— TyronTea · App Store</span>
+      </article>
+      <article class="review-card">
+        {{ stars }}
+        <h3 class="review-title">Great for book clubs</h3>
+        <p class="review-body">“The note-taking feature, paired with being able to track our progress, has really helped me and our group stay on the same page.”</p>
+        <span class="review-author">— Evin cal · App Store</span>
+      </article>
+      <article class="review-card">
+        {{ stars }}
+        <h3 class="review-title">The best way to retain knowledge</h3>
+        <p class="review-body">“The best book tracker I have used. My favourite part is the notes section which helps me retain information.”</p>
+        <span class="review-author">— Crasor100 · App Store</span>
+      </article>
+      <article class="review-card">
+        {{ stars }}
+        <h3 class="review-title">Just the app I need</h3>
+        <p class="review-body">“I like that this app isn’t overcrowded and is a mobile bookshelf as advertised. Overall this is a well put together app!”</p>
+        <span class="review-author">— Surlavv · App Store</span>
+      </article>
+      {% endcapture %}
+
+      <div class="marquee-wrapper" aria-label="Kundenbewertungen aus dem App Store">
+        <div class="marquee-track">
+          {{ row1 }}
+          {{ row1 }}
+        </div>
+        <div class="marquee-track reverse">
+          {{ row2 }}
+          {{ row2 }}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <h2 class="section-title">Häufig gestellte Fragen</h2>
+          <p class="section-subtitle">Kurze Antworten zu ReadHero, Datenschutz, Buch-Import und der kostenlosen Testphase.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Was genau ist ReadHero?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">ReadHero ist dein persönlicher Lesebegleiter für iOS. Mit der App organisierst du deine Bücherbibliothek, trackst deinen Lesefortschritt, speicherst wertvolle Notizen und Zitate und visualisierst deine Lesegewohnheiten in einem interaktiven 3D-Bücherregal, einem visuellen Buch-Kalender und detaillierten Statistiken.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Wer steckt hinter der App?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Das bin ich, Dennis! Ich bin Indie-Entwickler aus Österreich 🇦🇹 und lebe und arbeite in Deutschland 🇩🇪. ReadHero ist kein Produkt eines großen Konzerns, sondern ein Herzensprojekt mit handgezeichneten Illustrationen meines Bruders.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Kommt auch eine Android-Version?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Da ich Solo-Entwickler bin, konzentriere ich mich aktuell voll darauf, die iOS-Version so gut wie möglich zu machen. Eine Android-Version ist für die Zukunft geplant, wird aber noch etwas Zeit brauchen.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Brauche ich ein Benutzerkonto?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Nein, du brauchst keinen Account. Du kannst ReadHero direkt nach dem Download ohne Registrierung nutzen – deine Daten bleiben privat auf deinem Gerät und in deiner iCloud.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Kann ich meine Bücher von Goodreads oder StoryGraph importieren?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Ja! Exportiere deine Bibliothek einfach als CSV-Datei von Goodreads, StoryGraph oder anderen Plattformen und importiere sie in den Einstellungen von ReadHero mit einem Tipp.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Warum gibt es keine Werbung in ReadHero?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Weil dein Leseerlebnis ruhig und fokussiert bleiben soll. ReadHero bleibt dauerhaft werbefrei und wird fair über freiwillige Pro-Abos finanziert.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Gibt es eine kostenlose Testphase?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Ja, du bekommst standardmäßig 3 Tage kostenlos.<br><br>Als Dankeschön für deinen Besuch auf der Website kannst du dir hier sogar <strong>3 Monate ReadHero Pro gratis</strong> sichern: <a href="{{ site.free_trial_link }}" target="_blank" rel="noopener noreferrer">3-Monats-Angebot einlösen ↗</a></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Wie kann ich deine Arbeit unterstützen?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Neben dem Pro-Abo hilft am meisten Weiterempfehlen an Freunde oder eine nette Bewertung im App Store. Ich freue mich außerdem immer über direktes Feedback!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <span class="pill pill-accent">
+            <span class="pill-dot" aria-hidden="true"></span>
+            Kostenlos starten · Geschenk: 3 Monate Pro gratis
+          </span>
+          <h2 class="cta-banner-title">Bau dir heute dein Traum-Bücherregal.</h2>
+          <p class="cta-banner-sub">
+            Schließe dich 30.000+ Lesern an, die ihre Bücher tracken, Streaks aufbauen und Ideen wirklich behalten.
+          </p>
+          <div class="cta-banner-actions">
+            <a href="{{ site.appstore_link_de }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.16.65-2.86 1.48-.63.73-1.18 1.92-1.03 3.05 1.09.08 2.2-.55 2.88-1.38Z"/>
+              </svg>
+              <span>Für iOS laden</span>
+            </a>
+            <a href="{{ site.free_trial_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span>3 Monate gratis einlösen</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {% include footer.html %}
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

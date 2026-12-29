@@ -314,6 +314,7 @@ button {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -326,6 +327,35 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.lang-switch a {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  line-height: 1;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.lang-switch a:hover {
+  color: var(--text-primary);
+}
+
+.lang-switch a.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-primary);
 }
 
 .nav-actions .btn-sm .cta-label-short {
@@ -2074,6 +2104,10 @@ a.accolade-item:hover {
 
   .nav-actions {
     gap: 8px;
+  }
+
+  .lang-switch {
+    display: none;
   }
 
   .nav-actions .btn-sm {

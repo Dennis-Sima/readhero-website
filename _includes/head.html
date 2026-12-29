@@ -1,22 +1,44 @@
+{% assign meta_title = page.seo_title | default: site.page_title %}
+{% if page.title and page.seo_title == nil %}
+  {% assign meta_title = page.title | append: " — " | append: site.app_name %}
+{% endif %}
+{% assign meta_desc = page.description | default: site.app_description %}
+{% assign canonical_url = site.url | append: page.url | replace: "index.html", "" %}
+
 <head>
   <meta charset="utf-8">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050811">
 
-  <title>{% if page.title %}{{ page.title }} — {{ site.app_name }}{% else %}{{ site.page_title }}{% endif %}</title>
-  <meta name="description" content="{{ site.app_description }}">
-  <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+  <title>{{ meta_title }}</title>
+  <meta name="description" content="{{ meta_desc }}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {% if page.url == "/" or page.url == "/de/" %}
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/">
+  <link rel="alternate" hreflang="de" href="{{ site.url }}/de/">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+  {% endif %}
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{% if page.title %}{{ page.title }} — {{ site.app_name }}{% else %}{{ site.page_title }}{% endif %}">
-  <meta property="og:description" content="{{ site.app_description }}">
-  <meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+  <meta property="og:site_name" content="{{ site.app_name }}">
+  <meta property="og:locale" content="{% if page.lang == 'de' %}de_DE{% else %}en_US{% endif %}">
+  <meta property="og:locale:alternate" content="{% if page.lang == 'de' %}en_US{% else %}de_DE{% endif %}">
+  <meta property="og:title" content="{{ meta_title }}">
+  <meta property="og:description" content="{{ meta_desc }}">
+  <meta property="og:url" content="{{ canonical_url }}">
   <meta property="og:image" content="{{ site.url }}/assets/creatives/og-banner.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="{% if page.lang == 'de' %}ReadHero iOS Buch-Tracker-App mit 3D-Bücherregal, Buch-Kalender, Widgets und Lesestreaks{% else %}ReadHero iOS book tracker app featuring 3D bookshelf, visual book calendar, widgets, and reading streaks{% endif %}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ site.page_title }}">
-  <meta name="twitter:description" content="{{ site.app_description }}">
+  <meta name="twitter:site" content="@{{ site.twitter_username }}">
+  <meta name="twitter:title" content="{{ meta_title }}">
+  <meta name="twitter:description" content="{{ meta_desc }}">
   <meta name="twitter:image" content="{{ site.url }}/assets/creatives/og-banner.jpg">
 
   <link rel="icon" type="image/jpeg" href="{{ site.app_icon | relative_url }}">
@@ -33,6 +55,8 @@
 
   <!-- Design System -->
   <link rel="stylesheet" href="{{ '/assets/css/redesign.css' | relative_url }}">
+
+  {% include structured-data.html %}
 
   <script>document.documentElement.classList.add('js');</script>
 </head>

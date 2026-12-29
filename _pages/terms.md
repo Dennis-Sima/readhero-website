@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Terms and Conditions
+description: Terms and Conditions for the ReadHero iOS book tracker app and website (www.readhero.de).
 include_in_header: false
 ---
 
