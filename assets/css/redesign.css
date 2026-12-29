@@ -880,11 +880,31 @@ a.accolade-item:hover {
   border-radius: var(--radius-xl);
   padding: clamp(2rem, 4.5vw, 3.25rem);
   background:
-    radial-gradient(ellipse 65% 80% at 90% 10%, rgba(37, 99, 235, 0.2), transparent 65%),
-    linear-gradient(160deg, rgba(15, 25, 48, 0.92) 0%, rgba(8, 13, 25, 0.96) 100%);
-  border: 1px solid var(--border-blue);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    radial-gradient(ellipse 65% 90% at 88% 12%, rgba(99, 102, 241, 0.42), transparent 62%),
+    radial-gradient(ellipse 55% 80% at 10% 85%, rgba(147, 51, 234, 0.45), transparent 60%),
+    linear-gradient(125deg, #5b14b8 0%, #4413bf 52%, #29129c 100%);
+  border: 1px solid rgba(196, 181, 253, 0.34);
+  box-shadow:
+    0 30px 80px rgba(49, 14, 138, 0.45),
+    0 12px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   overflow: hidden;
+  isolation: isolate;
+}
+
+.isbndb-bg-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.95;
+}
+
+.isbndb-card > *:not(.isbndb-bg-waves) {
+  position: relative;
+  z-index: 1;
 }
 
 .isbndb-top {
@@ -899,57 +919,90 @@ a.accolade-item:hover {
 .isbndb-source {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
-.isbndb-mark {
+.isbndb-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
-  border-radius: var(--radius-pill);
-  background: #ffffff;
-  color: #050811;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: -0.02em;
+  gap: 9px;
+  color: #ffffff;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
 }
 
-.isbndb-mark-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-blue);
+.isbndb-brand:hover {
+  opacity: 0.9;
+}
+
+.isbndb-brand-icon {
+  width: 26px;
+  height: 29px;
+  flex-shrink: 0;
+}
+
+.isbndb-brand-wordmark {
+  font-family: var(--font-sans);
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.isbndb-brand-wordmark span {
+  font-weight: 300;
+}
+
+.isbndb-brand-wordmark strong {
+  font-weight: 800;
+}
+
+.isbndb-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
 }
 
 .isbndb-meta {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.isbndb-meta strong {
-  color: var(--text-primary);
+.isbndb-tagline {
+  font-size: 0.9rem;
   font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.isbndb-submeta {
+  font-size: 0.82rem;
+  color: rgba(233, 213, 255, 0.85);
+  line-height: 1.3;
 }
 
 .isbndb-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 15px;
+  padding: 9px 17px;
   border-radius: var(--radius-pill);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #dbeafe;
-  background: rgba(59, 130, 246, 0.14);
-  border: 1px solid rgba(96, 165, 250, 0.35);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #3b0fa3;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .isbndb-link:hover {
-  background: rgba(59, 130, 246, 0.24);
+  background: #f5f3ff;
   transform: translateY(-1px);
 }
 
@@ -964,14 +1017,14 @@ a.accolade-item:hover {
   font-weight: 500;
   line-height: 1.38;
   letter-spacing: -0.022em;
-  color: var(--text-primary);
+  color: #ffffff;
   max-width: 920px;
 }
 
 .isbndb-attribution {
   margin-top: 1.1rem;
   font-size: 0.9rem;
-  color: var(--text-muted);
+  color: rgba(233, 213, 255, 0.85);
 }
 
 .isbndb-chips {
@@ -987,17 +1040,23 @@ a.accolade-item:hover {
   gap: 7px;
   padding: 7px 14px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   font-size: 0.83rem;
-  color: #cbd5e1;
+  color: #ffffff;
 }
 
 .isbndb-chip svg {
   width: 14px;
   height: 14px;
-  color: var(--accent-sky);
+  color: #e9d5ff;
   flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .isbndb-divider {
+    display: none;
+  }
 }
 
 /* Press Logos Grid */
