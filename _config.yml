@@ -1,0 +1,52 @@
+# Page metadata
+page_title: "ReadHero — Book Tracker, 3D Bookshelf & Reading Notes"
+url: "https://www.readhero.de"
+
+# App Info
+ios_app_id: "6450433398"
+ios_app_country: "us"
+
+appstore_link: "https://apps.apple.com/us/app/readhero-tbr-book-tracker/id6450433398"
+free_trial_link: "https://apps.apple.com/redeem?ctx=offercodes&id=6450433398&code=FREE3MONTHS"
+isbndb_link: "https://isbndb.com/blog/book-tracking-apps-and-websites/"
+
+app_icon: "assets/appstore/app-icon.jpg"
+app_name: "ReadHero"
+app_subtitle: "Book Tracker & TBR"
+app_price: "Remember books by taking notes"
+app_description: "Track your books on an interactive 3D bookshelf, log every reading day on your visual book calendar, and actually remember what you read — private, native iOS app trusted by 30,000+ readers."
+
+enable_smart_app_banner: true
+
+# App Store Performance Metrics
+downloads: "30,000+"
+ratings: "600+"
+rating_avg: "4.8"
+
+# Creator Information
+your_name: "Dennis Sima"
+your_link: "https://www.linkedin.com/in/dennis-sima"
+your_city: "Austria 🇦🇹 & Germany 🇩🇪"
+email_address: "readheroapp@gmail.com"
+linkedin_username: "dennis-sima"
+instagram_username: "readheroapp"
+twitter_username: "readheroapp"
+
+####################################################
+### Jekyll Configuration. No need to touch this. ###
+####################################################
+
+sass:
+  style: :compressed
+
+exclude:
+  - LICENSE
+  - README.md
+  - CNAME
+
+collections:
+  pages:
+    output: true
+    permalink: /:path/
+
+markdown: kramdown

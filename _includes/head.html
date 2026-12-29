@@ -1,0 +1,38 @@
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050811">
+
+  <title>{% if page.title %}{{ page.title }} — {{ site.app_name }}{% else %}{{ site.page_title }}{% endif %}</title>
+  <meta name="description" content="{{ site.app_description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} — {{ site.app_name }}{% else %}{{ site.page_title }}{% endif %}">
+  <meta property="og:description" content="{{ site.app_description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+  <meta property="og:image" content="{{ site.url }}/assets/creatives/og-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ site.page_title }}">
+  <meta name="twitter:description" content="{{ site.app_description }}">
+  <meta name="twitter:image" content="{{ site.url }}/assets/creatives/og-banner.jpg">
+
+  <link rel="icon" type="image/jpeg" href="{{ site.app_icon | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ site.app_icon | relative_url }}">
+
+  {% if site.enable_smart_app_banner %}
+  <meta name="apple-itunes-app" content="app-id={{ site.ios_app_id }}">
+  {% endif %}
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="{{ '/assets/css/redesign.css' | relative_url }}">
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>
