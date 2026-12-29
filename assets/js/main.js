@@ -187,6 +187,24 @@
     );
     var timer = null;
 
+    // Preload inactive showcase screenshots once section approaches viewport
+    if ("IntersectionObserver" in window) {
+      var preloadObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              images.forEach(function (img) {
+                img.loading = "eager";
+              });
+              preloadObserver.disconnect();
+            }
+          });
+        },
+        { rootMargin: "400px 0px" }
+      );
+      preloadObserver.observe(block);
+    }
+
     function clearTimer() {
       if (timer) {
         window.clearTimeout(timer);

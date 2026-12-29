@@ -1,6 +1,9 @@
 <section class="hero">
   <div class="hero-bg-showcase" aria-hidden="true">
-    <img src="{{ '/assets/creatives/hero-showcase.jpg' | relative_url }}" alt="" width="1600" height="900" loading="eager" decoding="async">
+    <img src="{{ '/assets/creatives/hero-showcase.jpg' | relative_url }}"
+      srcset="{{ '/assets/creatives/hero-showcase-mobile.jpg' | relative_url }} 800w, {{ '/assets/creatives/hero-showcase.jpg' | relative_url }} 1400w"
+      sizes="100vw"
+      alt="" width="1400" height="788" loading="eager" fetchpriority="high" decoding="async">
   </div>
   <div class="hero-bg-scrim" aria-hidden="true"></div>
   <div class="container">

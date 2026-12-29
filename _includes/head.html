@@ -31,8 +31,8 @@
   <meta property="og:description" content="{{ meta_desc }}">
   <meta property="og:url" content="{{ canonical_url }}">
   <meta property="og:image" content="{{ site.url }}/assets/creatives/og-banner.jpg">
-  <meta property="og:image:width" content="1600">
-  <meta property="og:image:height" content="900">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="{% if page.lang == 'de' %}ReadHero iOS Buch-Tracker-App mit 3D-Bücherregal, Buch-Kalender, Widgets und Lesestreaks{% else %}ReadHero iOS book tracker app featuring 3D bookshelf, visual book calendar, widgets, and reading streaks{% endif %}">
   <meta name="twitter:card" content="summary_large_image">
@@ -47,6 +47,13 @@
   {% if site.enable_smart_app_banner %}
   <meta name="apple-itunes-app" content="app-id={{ site.ios_app_id }}">
   {% endif %}
+
+  <!-- Preload Hero Showcase for fast LCP -->
+  <link rel="preload" as="image"
+    href="{{ '/assets/creatives/hero-showcase.jpg' | relative_url }}"
+    imagesrcset="{{ '/assets/creatives/hero-showcase-mobile.jpg' | relative_url }} 800w, {{ '/assets/creatives/hero-showcase.jpg' | relative_url }} 1400w"
+    imagesizes="100vw"
+    fetchpriority="high">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

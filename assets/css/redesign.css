@@ -1128,6 +1128,7 @@ a.accolade-item:hover {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease;
@@ -1146,6 +1147,7 @@ a.accolade-item:hover {
   justify-content: center;
   align-items: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 27px 27px 0 0;
   overflow: hidden;
 }
 
@@ -1218,6 +1220,8 @@ a.accolade-item:hover {
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), 0 0 56px rgba(37, 99, 235, 0.24);
   overflow: hidden;
+  isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 
 .showcase-img {
@@ -1455,10 +1459,12 @@ a.accolade-item:hover {
 
 .wide-showcase {
   margin-top: 24px;
-  border-radius: var(--radius-xl);
+  border-radius: 22px;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: #0a2a6b;
+  isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #050811;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
   transition: transform 0.35s var(--ease-out), border-color 0.35s ease;
 }
@@ -1472,6 +1478,7 @@ a.accolade-item:hover {
   width: 100%;
   height: auto;
   display: block;
+  border-radius: inherit;
 }
 
 .creative-duo {
@@ -2066,6 +2073,10 @@ a.accolade-item:hover {
     border-radius: 22px;
   }
 
+  .wide-showcase {
+    border-radius: 14px;
+  }
+
   .showcase-heading {
     font-size: 1.45rem;
     margin-bottom: 1rem;
@@ -2185,6 +2196,10 @@ a.accolade-item:hover {
     width: min(215px, 56vw);
     aspect-ratio: 800 / 1739;
     border-radius: 22px;
+  }
+
+  .wide-showcase {
+    border-radius: 14px;
   }
 }
 
